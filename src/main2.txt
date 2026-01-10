@@ -1,0 +1,67 @@
+// Blinks an LED attached to a MCP23XXX pin.
+
+// ok to include only the one needed
+// both included here to make things simple for example
+#include <Adafruit_MCP23X08.h>
+#include <Adafruit_MCP23X17.h>
+
+#define Output1 0 // MCP23XXX pin LED is attached to
+#define Output2 1
+#define Output3 2
+#define Output4 3
+#define Output5 4
+#define Output7 6
+#define Output8 7
+#define Output9 8
+// uncomment appropriate line
+// Adafruit_MCP23X08 mcp;
+Adafruit_MCP23X17 mcp;
+
+#define resetpin 5
+
+TwoWire ioexpanderTwo(0);
+// MCP23017 MCP(0x21, &ioexpanderTwo);
+
+void setup()
+{
+    Serial.begin(115200);
+    ioexpanderTwo.begin(8, 9);
+    pinMode(resetpin, OUTPUT);
+    digitalWrite(resetpin, HIGH);
+
+    Serial.println("MCP23xxx Blink Test!");
+
+    // uncomment appropriate mcp.begin
+    if (!mcp.begin_I2C(0x21, &ioexpanderTwo))
+    {
+        // if (!mcp.begin_SPI(CS_PIN)) {
+        Serial.println("Error.");
+        while (1)
+            ;
+    }
+
+    // configure pin for output
+    mcp.pinMode(Output1, OUTPUT);
+    mcp.pinMode(Output2, OUTPUT);
+    mcp.pinMode(Output3, OUTPUT);
+    mcp.pinMode(Output4, OUTPUT);
+    mcp.pinMode(Output9, OUTPUT);
+
+    Serial.println("Looping...");
+}
+
+void loop()
+{
+    mcp.digitalWrite(Output1, HIGH);
+    mcp.digitalWrite(Output2, HIGH);
+    mcp.digitalWrite(Output3, HIGH);
+    mcp.digitalWrite(Output4, HIGH);
+    mcp.digitalWrite(Output9, HIGH);
+    delay(500);
+    mcp.digitalWrite(Output1, LOW);
+    mcp.digitalWrite(Output2, LOW);
+    mcp.digitalWrite(Output3, LOW);
+    mcp.digitalWrite(Output4, LOW);
+    mcp.digitalWrite(Output9, LOW);
+    delay(500);
+}
